@@ -1,6 +1,7 @@
 import random
 from PIL import Image, ImageEnhance
 from lib import *
+from sprites_new import *
 
 # ── sprites ────────────────────────────────────────────────────────────────
 def pad(rows):
@@ -82,10 +83,27 @@ def hero(cover_path):
         "@keyframes pk{0%{transform:translateY(0)}33%{transform:translateY(32px)}66%{transform:translateY(32px);opacity:0}}"
         ".flick{animation:fl 8s steps(1,end) infinite}"
         "@keyframes fl{0%{opacity:1}88%{opacity:.15}90%{opacity:1}93%{opacity:.2}95%{opacity:1}}"
+        # --- seated person + cats (one 12s loop) ---
+        ".hC,.aP{opacity:0}"
+        ".hM{animation:hM 12s steps(1,end) infinite}@keyframes hM{0%{opacity:1}30%{opacity:0}70%{opacity:1}}"
+        ".hC{animation:hC 12s steps(1,end) infinite}@keyframes hC{0%{opacity:0}30%{opacity:1}70%{opacity:0}}"
+        ".aK{animation:aK 12s steps(1,end) infinite}@keyframes aK{0%{opacity:1}40%{opacity:0}80%{opacity:1}}"
+        ".aP{animation:aP 12s steps(1,end) infinite}@keyframes aP{0%{opacity:0}40%{opacity:1}80%{opacity:0}}"
+        ".ty{animation:ty .6s steps(1,end) infinite}@keyframes ty{0%{transform:translateY(0)}50%{transform:translateY(4px)}}"
+        ".pt{animation:pt 1s steps(1,end) infinite}@keyframes pt{0%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(-8px)}75%{transform:translateX(-4px)}}"
+        ".ms{animation:ms 3.6s steps(1,end) infinite}@keyframes ms{0%{transform:translate(0,0)}20%{transform:translate(4px,0)}40%{transform:translate(4px,-4px)}60%{transform:translate(0,-4px)}80%{transform:translate(-4px,0)}}"
+        ".fl1{animation:fl1 3.2s steps(1,end) infinite}@keyframes fl1{0%{transform:translateY(0)}50%{transform:translateY(-4px)}}"
+        ".fl2{animation:fl1 3.8s steps(1,end) -1.3s infinite}"
+        ".sh1{animation:sh1 3.2s steps(1,end) infinite}@keyframes sh1{0%{opacity:.55}50%{opacity:.3}}"
+        ".sh2{animation:sh1 3.8s steps(1,end) -1.3s infinite}"
+        ".zz{animation:zz 3.6s steps(1,end) infinite}@keyframes zz{0%{opacity:0;transform:translate(0,4px)}15%{opacity:1;transform:translate(0,0)}45%{opacity:1;transform:translate(4px,-4px)}75%{opacity:.5;transform:translate(8px,-8px)}90%{opacity:0;transform:translate(8px,-8px)}}"
+        ".hrt{animation:hrt 1.6s steps(1,end) infinite}@keyframes hrt{0%{opacity:1;transform:translateY(0)}35%{opacity:1;transform:translateY(-4px)}70%{opacity:.6;transform:translateY(-8px)}90%{opacity:0;transform:translateY(-12px)}}"
+        ".bk{transform-box:fill-box;transform-origin:50% 50%;animation:bk 4s steps(1,end) infinite}@keyframes bk{0%{transform:scaleY(1)}90%{transform:scaleY(.2)}95%{transform:scaleY(1)}}"
+        ".tl{animation:tl 1.6s steps(1,end) infinite}@keyframes tl{0%{transform:translateY(0)}50%{transform:translateY(-4px)}}"
     )
     S = Svg(W, H, P,
             title="NAVDEEP's pixel-art developer room",
-            desc="A pixel-art gaming and AI workstation: a dark room with a neon NAVDEEP sign, a monitor showing Python code and an AI agent flow, a laptop playing Aujla SZN 1, an RGB keyboard, a glowing mouse, a warm desk lamp and floating retro objects.",
+            desc="A pixel-art gaming and AI workstation: a dark room with a neon NAVDEEP sign, a monitor showing Python code and an AI agent flow, a laptop playing Aujla SZN 1, an RGB keyboard and a glowing mouse, a developer seen from behind in a gaming chair (right hand on the mouse, left hand switching between the keyboard and petting a dark grey cat on their lap, head turning between the monitor and the cat), a light grey cat sleeping on the desk, a warm desk lamp and floating retro objects.",
             css=css, defs=defs)
     rnd = random.Random(7)
 
@@ -305,25 +323,20 @@ def hero(cover_path):
     S.path_rects([(184, 138, 4, 1), (190, 138, 4, 1)], PURPLE)
 
     # ── desk items ─────────────────────────────────────────────────────
-    # keyboard
-    S.rect(64, 114, 86, 9, PINK, opacity=0.35, extra=' filter="url(#glow)"')
-    S.rect(100, 114, 50, 9, CYAN, opacity=0.30, extra=' filter="url(#glow)"')
-    S.panel(65, 107, 84, 13, "#0c1030", border="#2a3070")
-    for i in range(26):
+    # keyboard (shorter, so the person and the lap cat fit beside it)
+    S.rect(66, 114, 56, 9, PINK, opacity=0.35, extra=' filter="url(#glow)"')
+    S.rect(94, 114, 28, 9, CYAN, opacity=0.30, extra=' filter="url(#glow)"')
+    S.panel(65, 107, 58, 13, "#0c1030", border="#2a3070")
+    for i in range(17):
         x = 68 + i * 3
         S.open_g(f'class="k" style="animation-delay:-{i * 0.23:.2f}s"')
         S.path_rects([(x, 109, 2, 1), (x, 111, 2, 1), (x, 113, 2, 1), (x, 115, 2, 1)], None)
         S.close_g()
     S.open_g('class="k" style="animation-delay:-3s"')
-    S.path_rects([(68, 117, 2, 1), (71, 117, 2, 1), (74, 117, 2, 1), (78, 117, 30, 1), (110, 117, 2, 1), (113, 117, 2, 1), (128, 117, 2, 1), (131, 117, 2, 1), (134, 117, 2, 1), (137, 117, 2, 1), (140, 117, 2, 1)], None)
+    S.path_rects([(68, 117, 2, 1), (71, 117, 2, 1), (74, 117, 2, 1), (78, 117, 22, 1), (102, 117, 2, 1), (105, 117, 2, 1), (108, 117, 2, 1), (111, 117, 2, 1), (114, 117, 2, 1)], None)
     S.close_g()
-    # mouse pad + mouse
-    S.panel(153, 106, 40, 15, "#090d27", border="#1f5f86")
-    S.rect(167, 109, 6, 9, PINK, opacity=0.55, extra=' filter="url(#glow)"')
-    S.panel(167, 108, 6, 9, "#1d2556", border="#3a4590", notch=1)
-    S.rect(168, 112, 4, 1, "#0a0e28")
-    S.rect(169, 109, 1, 2, PINK)
-    S.rect(168, 115, 4, 1, PINK)
+    # mouse pad (the mouse itself is drawn with the person's hand)
+    S.panel(154, 106, 27, 15, "#090d27", border="#1f5f86")
     # glass of water + headphone stand
     S.rect(16, 107, 11, 10, CYAN, opacity=0.18, extra=' filter="url(#glow1)"')
     S.sprite(GLASS, GLASS_P, 18, 107)
@@ -332,6 +345,74 @@ def hero(cover_path):
     S.rect(36, 117, 17, 1, "#05071a", opacity=0.55)
     # desk plant
     S.sprite(BIGPLANT, PLANT_P, 205, 101)
+
+    # ── seated developer (back view) + two cats ────────────────────────
+    SKIN, SLEEVE, SLEEVE_D = "#eaa98a", "#7a63e8", "#5f4bc8"
+    # legs: thigh pokes out to the left, shin, sneaker
+    S.rect(121, 120, 19, 6, "#1d2460"); S.rect(121, 120, 19, 1, "#3a4a9a")
+    S.rect(121, 125, 6, 9, "#161c52"); S.rect(121, 125, 1, 9, "#3a4a9a", opacity=0.7)
+    S.rect(117, 134, 11, 3, "#e4e9ff"); S.rect(117, 137, 11, 1, PINK)
+    # shadow of the lap cat on the thigh + the cat (floating a little)
+    S.rect(125, 120, 12, 1, "#05071a", opacity=0.5, extra=' class="sh1"')
+    S.open_g('class="fl1"')
+    S.sprite(CAT_DARK_TAIL, CAT_DARK_P, 121, 115, cls="tl")
+    S.sprite(CAT_DARK, CAT_DARK_P, 123, 109)
+    for (ex, ey, ew, eh) in CAT_DARK_EYES:
+        S.rect(123 + ex, 109 + ey, ew, eh, "#ffd447", extra=' class="bk"')
+    S.close_g()
+    # gaming chair: pole, wheels, back
+    S.rect(146, 129, 2, 6, "#2a3270")
+    S.rect(139, 135, 16, 2, "#3a4590")
+    S.path_rects([(138, 137, 3, 2), (146, 137, 3, 2), (153, 137, 3, 2)], "#10143a")
+    S.panel(137, 112, 20, 17, "#1a1f4f", border="#6a4be0", notch=2)
+    S.rect(140, 116, 14, 1, PINK); S.rect(140, 118, 14, 1, CYAN, opacity=0.7)
+    S.rect(146, 120, 2, 7, "#2a2f7a")
+    # torso (hoodie)
+    S.panel(135, 104, 24, 9, SLEEVE, notch=2)
+    S.rect(135, 110, 24, 3, SLEEVE_D)
+    S.rect(142, 103, 10, 3, "#6a53d8"); S.rect(146, 106, 2, 6, SLEEVE_D)
+    S.rect(136, 105, 2, 5, "#a590ff", opacity=0.8)
+    S.rect(156, 106, 2, 5, PINK, opacity=0.55)
+    # head: looking at the monitor / turned down to the cat
+    S.sprite(HEAD_MON, HEAD_P, 141, 92, cls="hM")
+    S.sprite(HEAD_CAT, HEAD_P, 140, 93, cls="hC")
+    # left arm A: typing (upper arm slopes down to the keys)
+    S.open_g('class="aK"')
+    S.path_rects([(132, 105, 7, 3), (127, 107, 6, 3), (122, 109, 6, 3), (117, 110, 6, 3)], SLEEVE)
+    S.rect(116, 110, 2, 4, "#a590ff")
+    S.open_g('class="ty"')
+    S.rect(110, 111, 7, 4, SKIN); S.rect(107, 113, 4, 2, SKIN); S.rect(110, 114, 7, 1, "#c58266")
+    S.close_g()
+    S.close_g()
+    # left arm B: petting the cat (hand strokes along its back)
+    S.open_g('class="aP"')
+    S.path_rects([(133, 105, 5, 3), (129, 106, 5, 3)], SLEEVE)
+    S.rect(128, 106, 2, 4, "#a590ff")
+    S.open_g('class="pt"')
+    S.rect(124, 108, 5, 4, SKIN); S.rect(124, 111, 5, 1, "#c58266")
+    S.close_g()
+    S.sprite(HEARTS, {"p": PINK}, 127, 102, cls="hrt")
+    S.close_g()
+    S.rect(135, 104, 5, 4, SLEEVE)  # shoulder cap
+    # right arm: shoulder, then forearm + hand + mouse move together
+    S.path_rects([(155, 105, 5, 4), (158, 106, 5, 4)], SLEEVE)
+    S.open_g('class="ms"')
+    S.rect(163, 108, 4, 3, SLEEVE); S.rect(165, 108, 2, 3, "#a590ff")
+    S.rect(167, 109, 6, 9, PINK, opacity=0.55, extra=' filter="url(#glow)"')
+    S.panel(167, 108, 6, 9, "#1d2556", border="#3a4590", notch=1)
+    S.rect(168, 112, 4, 1, "#0a0e28"); S.rect(169, 109, 1, 2, PINK); S.rect(168, 115, 4, 1, PINK)
+    S.rect(166, 109, 7, 4, SKIN); S.rect(166, 112, 7, 1, "#c58266")
+    S.close_g()
+
+    # light grey cat sleeping on the desk (right side), floating a little
+    S.rect(184, 121, 18, 1, "#05071a", opacity=0.5, extra=' class="sh2"')
+    S.open_g('class="fl2"')
+    S.sprite(CAT_LIGHT, CAT_LIGHT_P, 183, 108)
+    S.close_g()
+    for i, (zx, zy, d) in enumerate([(184, 102, 0), (189, 99, -1.2), (194, 96, -2.4)]):
+        S.open_g(f'class="zz" style="animation-delay:{d}s"')
+        S.text("Z", zx, zy, "#cfe8ff", font=3)
+        S.close_g()
 
     # ── vignette ───────────────────────────────────────────────────────
     S.rect(0, 0, W, H, "url(#vig)")

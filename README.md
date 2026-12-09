@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/hero.svg" width="100%" alt="NAVDEEP — a pixel-art developer room: neon NAVDEEP sign, a monitor with Python code and an AI agent flow, a laptop playing Aujla SZN 1, an RGB keyboard and floating retro objects">
+<img src="assets/hero.svg" width="100%" alt="NAVDEEP — a pixel-art developer room: neon NAVDEEP sign, a monitor with Python code and an AI agent flow, a laptop playing Aujla SZN 1, and a developer in a gaming chair typing and petting a floating dark grey cat while a light grey cat sleeps on the desk">
 
 <img src="assets/subtitle.svg" width="100%" alt="AI/ML Engineer | Software Developer | GenAI Enthusiast">
 
@@ -97,26 +97,20 @@ Currently open to SDE, AI/ML and GenAI roles.
 <img src="assets/header-stats.svg" width="100%" alt="GitHub stats">
 
 <!--
-  Stats cards come from public services. If one is rate-limited (the shared github-readme-stats
-  instance sometimes is), it shows its alt text until it recovers. For a rock-solid alternative, see
-  the optional snake workflow in .github/workflows/snake.yml and the commented block below.
+  These four cards are generated into assets/ by scripts/stats.py (GitHub Action: .github/workflows/stats.yml,
+  runs daily and on demand). They are plain files in this repo, so there is no third-party image service
+  that can rate-limit or go down and show a broken image.
 -->
 <p align="center">
-  <a href="https://github.com/navdeepchhillar"><img src="https://github-readme-stats.vercel.app/api?username=navdeepchhillar&show_icons=true&include_all_commits=true&hide_border=true&border_radius=0&bg_color=0a0f2e&title_color=ff4fd8&text_color=e4e9ff&icon_color=2de2ff&ring_color=9d5cff" width="49%" alt="Navdeep's GitHub stats: stars, commits, pull requests and issues"></a>
-  <a href="https://github.com/navdeepchhillar"><img src="https://streak-stats.demolab.com/?user=navdeepchhillar&hide_border=true&border_radius=0&background=0a0f2e&ring=ff4fd8&fire=ffb347&currStreakNum=e4e9ff&sideNums=e4e9ff&currStreakLabel=2de2ff&sideLabels=2de2ff&dates=7f8bc4" width="49%" alt="Navdeep's GitHub contribution streak"></a>
+  <a href="https://github.com/navdeepchhillar"><img src="assets/stats-card.svg" width="49%" alt="Navdeep's GitHub stats: contributions, commits, pull requests, issues, stars and repositories"></a>
+  <a href="https://github.com/navdeepchhillar"><img src="assets/stats-streak.svg" width="49%" alt="Navdeep's GitHub contribution streak"></a>
 </p>
 <p align="center">
-  <a href="https://github.com/navdeepchhillar?tab=repositories"><img src="https://github-readme-stats.vercel.app/api/top-langs/?username=navdeepchhillar&layout=compact&langs_count=8&card_width=495&hide_border=true&border_radius=0&bg_color=0a0f2e&title_color=ff4fd8&text_color=e4e9ff" width="49%" alt="Navdeep's most used programming languages"></a>
+  <a href="https://github.com/navdeepchhillar?tab=repositories"><img src="assets/stats-langs.svg" width="49%" alt="Navdeep's most used programming languages"></a>
 </p>
 <p align="center">
-  <a href="https://github.com/navdeepchhillar"><img src="https://github-readme-activity-graph.vercel.app/graph?username=navdeepchhillar&bg_color=0a0f2e&color=2de2ff&line=ff4fd8&point=ffffff&area=true&area_color=9d5cff&hide_border=true&radius=0&custom_title=Contribution%20Graph" width="100%" alt="Navdeep's GitHub contribution graph"></a>
+  <a href="https://github.com/navdeepchhillar"><img src="assets/stats-activity.svg" width="100%" alt="Navdeep's GitHub contribution graph"></a>
 </p>
-
-<!-- OPTIONAL: contribution snake. Enable .github/workflows/snake.yml, run it once, then uncomment.
-<p align="center">
-  <img src="https://raw.githubusercontent.com/navdeepchhillar/navdeepchhillar/output/github-snake-dark.svg" width="100%" alt="Contribution snake">
-</p>
--->
 
 <br>
 
