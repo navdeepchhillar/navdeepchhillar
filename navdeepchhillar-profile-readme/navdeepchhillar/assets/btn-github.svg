@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="40" viewBox="0 0 176 40" shape-rendering="crispEdges" role="img" aria-label="GitHub profile">
+<title>GitHub profile</title>
+<desc>GitHub profile</desc>
+<defs><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5"/></filter><filter id="glow2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter><filter id="glow1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6"/></filter><style>.bob{animation:bob 2.4s steps(1,end) infinite}@keyframes bob{0%{transform:translateY(0)}50%{transform:translateY(-4px)}}.tw{animation:tw 3.2s steps(1,end) infinite}@keyframes tw{0%{opacity:1}50%{opacity:.2}}.blink{animation:bl 1s steps(1,end) infinite}@keyframes bl{50%{opacity:0}}.pulse{animation:pu 3s ease-in-out infinite}@keyframes pu{0%,100%{opacity:.55}50%{opacity:1}}@keyframes rgb{0%{fill:#ff3d8b}17%{fill:#ffb347}33%{fill:#46f0a0}50%{fill:#2de2ff}67%{fill:#4d7cff}83%{fill:#9d5cff}100%{fill:#ff3d8b}}.k{animation:rgb 6s linear infinite}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style></defs>
+<rect x="4" y="4" width="172" height="36" fill="#2de2ff" opacity="0.3"/>
+<path fill="#2de2ff" d="M4 0h164v36h-164zM0 4h172v28h-172z"/>
+<path fill="#0a0f2e" d="M4 2h164v32h-164zM2 4h168v28h-168z"/>
+<g>
+<path fill="#2de2ff" d="M18 10h2v2h-2zM34 10h2v2h-2zM18 12h4v2h-4zM32 12h4v2h-4zM18 14h18v2h-18zM18 16h18v2h-18zM18 18h2v2h-2zM22 18h12v2h-12zM18 20h18v2h-18zM20 22h14v2h-14zM22 24h2v2h-2zM26 24h2v2h-2zM30 24h2v2h-2z"/>
+<path fill="#0a0f2e" d="M20 18h2v2h-2zM34 18h2v2h-2z"/>
+</g>
+<path fill="#e4e9ff" d="M50 10h8v2h-8zM48 12h2v2h-2zM48 14h2v2h-2zM48 16h2v2h-2zM52 16h6v2h-6zM48 18h2v2h-2zM56 18h2v2h-2zM48 20h2v2h-2zM56 20h2v2h-2zM50 22h8v2h-8zM60 10h10v2h-10zM64 12h2v2h-2zM64 14h2v2h-2zM64 16h2v2h-2zM64 18h2v2h-2zM64 20h2v2h-2zM60 22h10v2h-10zM72 10h10v2h-10zM76 12h2v2h-2zM76 14h2v2h-2zM76 16h2v2h-2zM76 18h2v2h-2zM76 20h2v2h-2zM76 22h2v2h-2zM84 10h2v2h-2zM92 10h2v2h-2zM84 12h2v2h-2zM92 12h2v2h-2zM84 14h2v2h-2zM92 14h2v2h-2zM84 16h10v2h-10zM84 18h2v2h-2zM92 18h2v2h-2zM84 20h2v2h-2zM92 20h2v2h-2zM84 22h2v2h-2zM92 22h2v2h-2zM96 10h2v2h-2zM104 10h2v2h-2zM96 12h2v2h-2zM104 12h2v2h-2zM96 14h2v2h-2zM104 14h2v2h-2zM96 16h2v2h-2zM104 16h2v2h-2zM96 18h2v2h-2zM104 18h2v2h-2zM96 20h2v2h-2zM104 20h2v2h-2zM98 22h6v2h-6zM108 10h8v2h-8zM108 12h2v2h-2zM116 12h2v2h-2zM108 14h2v2h-2zM116 14h2v2h-2zM108 16h8v2h-8zM108 18h2v2h-2zM116 18h2v2h-2zM108 20h2v2h-2zM116 20h2v2h-2zM108 22h8v2h-8z"/>
+</svg>
