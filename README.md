@@ -112,11 +112,10 @@ Currently open to SDE, AI/ML and GenAI roles.
   <a href="https://github.com/navdeepchhillar"><img src="https://github-readme-activity-graph.vercel.app/graph?username=navdeepchhillar&bg_color=0a0f2e&color=2de2ff&line=ff4fd8&point=ffffff&area=true&area_color=9d5cff&hide_border=true&radius=0&custom_title=Contribution%20Graph" width="100%" alt="Navdeep's GitHub contribution graph"></a>
 </p>
 
-<!-- OPTIONAL: contribution snake. Enable .github/workflows/snake.yml, run it once, then uncomment.
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/navdeepchhillar/navdeepchhillar/output/github-snake-dark.svg" width="100%" alt="Contribution snake">
-</p>
--->
+
 
 <br>
 
