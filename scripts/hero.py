@@ -2,6 +2,7 @@ import random
 from PIL import Image, ImageEnhance
 from lib import *
 from sprites_new import *
+from sprites_new import cat_dark, cat_dark_tail, cat_light, head_back, head_turn, torso, cushion, arm, leg, mouse
 
 # ── sprites ────────────────────────────────────────────────────────────────
 def pad(rows):
@@ -80,7 +81,7 @@ def hero(cover_path):
         ".eq{transform-box:fill-box;transform-origin:50% 100%;animation:eq 1.2s steps(1,end) infinite}"
         "@keyframes eq{0%{transform:scaleY(.4)}33%{transform:scaleY(1)}66%{transform:scaleY(.65)}}"
         ".pk{animation:pk 3s steps(1,end) infinite}"
-        "@keyframes pk{0%{transform:translateY(0)}33%{transform:translateY(32px)}66%{transform:translateY(32px);opacity:0}}"
+        "@keyframes pk{0%{transform:translateY(0)}33%{transform:translateY(28px)}66%{transform:translateY(28px);opacity:0}}"
         ".flick{animation:fl 8s steps(1,end) infinite}"
         "@keyframes fl{0%{opacity:1}88%{opacity:.15}90%{opacity:1}93%{opacity:.2}95%{opacity:1}}"
         # --- seated person + cats (one 12s loop) ---
@@ -89,8 +90,8 @@ def hero(cover_path):
         ".hC{animation:hC 12s steps(1,end) infinite}@keyframes hC{0%{opacity:0}30%{opacity:1}70%{opacity:0}}"
         ".aK{animation:aK 12s steps(1,end) infinite}@keyframes aK{0%{opacity:1}40%{opacity:0}80%{opacity:1}}"
         ".aP{animation:aP 12s steps(1,end) infinite}@keyframes aP{0%{opacity:0}40%{opacity:1}80%{opacity:0}}"
-        ".ty{animation:ty .6s steps(1,end) infinite}@keyframes ty{0%{transform:translateY(0)}50%{transform:translateY(4px)}}"
-        ".pt{animation:pt 1s steps(1,end) infinite}@keyframes pt{0%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(-8px)}75%{transform:translateX(-4px)}}"
+        ".ty{animation:ty .6s steps(1,end) infinite}@keyframes ty{0%{transform:translateY(0)}50%{transform:translateY(2px)}}"
+        ".pt{animation:pt 1s steps(1,end) infinite}@keyframes pt{0%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(-4px)}75%{transform:translateX(-2px)}}"
         ".ms{animation:ms 3.6s steps(1,end) infinite}@keyframes ms{0%{transform:translate(0,0)}20%{transform:translate(4px,0)}40%{transform:translate(4px,-4px)}60%{transform:translate(0,-4px)}80%{transform:translate(-4px,0)}}"
         ".fl1{animation:fl1 3.2s steps(1,end) infinite}@keyframes fl1{0%{transform:translateY(0)}50%{transform:translateY(-4px)}}"
         ".fl2{animation:fl1 3.8s steps(1,end) -1.3s infinite}"
@@ -206,105 +207,90 @@ def hero(cover_path):
     S.rect(74, 37, 94, 2, WARM, opacity=0.8, extra=' filter="url(#glow1)"')
     S.rect(118, 32, 6, 3, "#1b2147")
 
-    # ── laptop (left) ──────────────────────────────────────────────────
-    S.rect(3, 43, 74, 52, "#b23a48", opacity=0.22, extra=' filter="url(#glow2)"')
-    S.panel(4, 44, 72, 50, "#171d48", border="#2f3a85")
-    S.rect(39, 44, 2, 1, "#6c78c8")  # camera
-    S.rect(6, 46, 68, 46, "#05070f")
-    im = album_pixels(cover_path, 44)
+    def put(r, pal, gx, gy, **kw):
+        S.sprite(r.rows(), pal, gx, gy, scale=0.5, **kw)
+
+    # ── framed pixel poster (moved over the laptop) ────────────────────
+    S.open_g('transform="translate(124 0)"')
+    S.panel(12, 49, 19, 17, "#0e1550", border="#3a4590")
+    S.text("LVL", 16, 52, CYAN, font=3)
+    S.text("99", 15, 58, PINK)
+    S.path_rects([(14, 63, 1, 1), (28, 54, 1, 1), (27, 62, 1, 1)], WARM)
+
+    S.close_g()
+    # ── laptop (moved closer to the monitor) ───────────────────────────
+    S.open_g('transform="translate(100 0)"')
+    S.rect(6, 70, 44, 30, "#b23a48", opacity=0.22, extra=' filter="url(#glow2)"')
+    S.panel(8, 72, 40, 25, "#171d48", border="#2f3a85")
+    S.rect(27, 72, 2, 1, "#6c78c8")  # camera
+    S.rect(10, 74, 36, 21, "#05070f")
+    im = album_pixels(cover_path, 21)
     px = im.load()
-    for y in range(44):
+    for y in range(21):
         x = 0
-        while x < 44:
+        while x < 21:
             c = px[x, y]
             k = x
-            while k < 44 and px[k, y] == c:
+            while k < 21 and px[k, y] == c:
                 k += 1
-            S.rect(7 + x, 47 + y, k - x, 1, "#%02x%02x%02x" % c)
+            S.rect(10 + x, 74 + y, k - x, 1, "#%02x%02x%02x" % c)
             x = k
-    S.rect(52, 47, 22, 44, "#0b1d22")
-    S.rect(51, 47, 1, 44, "#e0504a")
-    S.text("AUJLA", 54, 50, TEXT, font=3)
-    S.text("SZN 1", 54, 56, TEXT, font=3)
-    S.text("KARAN", 54, 65, DIM, font=3)
-    for i, d in enumerate([0, -.4, -.8, -.2]):
-        S.rect(54 + i * 4, 71, 2, 6, "#e0504a" if i % 2 == 0 else PINK, extra=f' class="eq" style="animation-delay:{d}s"')
-    S.rect(54, 82, 18, 1, DIMMER)
-    S.rect(54, 82, 8, 1, "#e0504a")
-    S.rect(54, 85, 3, 3, DIM); S.rect(59, 85, 3, 3, TEXT); S.rect(64, 85, 3, 3, DIM)
-    S.rect(6, 94, 68, 1, "#3a4590")
-    S.panel(2, 95, 76, 5, "#222a62", border="#3a4590")
-    S.path_rects([(7 + i * 3, 97, 2, 1) for i in range(23)], CYAN, opacity=0.55)
+    S.rect(32, 74, 14, 21, "#0b1d22")
+    S.rect(31, 74, 1, 21, "#e0504a")
+    S.text("SZN", 34, 76, TEXT, font=3)
+    S.text("AUJ", 34, 82, DIM, font=3)
+    for i, d in enumerate([0, -.4, -.8]):
+        S.rect(34 + i * 4, 88, 2, 4, "#e0504a" if i % 2 == 0 else PINK, extra=f' class="eq" style="animation-delay:{d}s"')
+    S.rect(34, 93, 10, 1, DIMMER); S.rect(34, 93, 5, 1, "#e0504a")
+    S.panel(5, 97, 46, 3, "#222a62", border="#3a4590")
+    S.path_rects([(9 + i * 3, 98, 2, 1) for i in range(13)], CYAN, opacity=0.55)
 
-    # ── main monitor (centre) ──────────────────────────────────────────
-    S.rect(78, 38, 84, 56, BLUE, opacity=0.34, extra=' filter="url(#glow2)"')
-    S.rect(116, 92, 8, 8, "#1a2046"); S.rect(116, 92, 2, 8, "#2a3270")
-    S.rect(104, 99, 32, 3, "#1a2046"); S.rect(104, 99, 32, 1, "#3a4590")
-    S.panel(80, 40, 80, 52, "#141a3f", border="#2f3a85")
-    S.rect(120, 90, 1, 1, PINK)  # power led
-    SX, SY = 82, 42
-    S.rect(SX, SY, 76, 46, "#080c22")
-    # title bar + tabs
-    S.rect(SX, SY, 76, 6, "#121838")
-    S.path_rects([(84, 44, 2, 2), (87, 44, 2, 2), (90, 44, 2, 2)], HOT)
-    S.rect(87, 44, 2, 2, WARM); S.rect(90, 44, 2, 2, GREEN)
-    S.rect(95, SY, 36, 6, "#080c22")
-    S.rect(95, SY, 36, 1, CYAN)
-    S.text("AGENT.PY", 97, 43, TEXT, font=3)
-    S.text("RAG.PY", 133, 43, DIM, font=3)
-    # activity bar
-    S.rect(SX, 48, 5, 24, "#0d1236")
-    S.rect(SX, 49, 1, 3, CYAN)
-    S.path_rects([(83, 49, 3, 3), (83, 54, 3, 3), (83, 59, 3, 3), (83, 64, 3, 3)], DIMMER)
-    S.path_rects([(83, 49, 3, 3)], DIM)
-    # explorer
-    S.rect(87, 48, 17, 24, "#0a0f2c")
-    files = [(0, WARM, 8), (1, CYAN, 9), (1, CYAN, 7), (1, CYAN, 8), (0, WARM, 6), (1, PINK, 8), (1, CYAN, 6), (1, GREEN, 5)]
+    S.close_g()
+    # ── main monitor (centre, small) ───────────────────────────────────
+    S.rect(77, 45, 70, 49, BLUE, opacity=0.34, extra=' filter="url(#glow2)"')
+    S.rect(109, 91, 6, 8, "#1a2046"); S.rect(109, 91, 2, 8, "#2a3270")
+    S.rect(100, 98, 24, 3, "#1a2046"); S.rect(100, 98, 24, 1, "#3a4590")
+    S.panel(80, 48, 64, 43, "#141a3f", border="#2f3a85")
+    S.rect(111, 89, 2, 1, PINK)  # power led
+    SX, SY = 82, 50
+    S.rect(SX, SY, 60, 36, "#080c22")
+    S.rect(SX, SY, 60, 6, "#121838")                       # title bar + tab
+    S.path_rects([(84, 52, 2, 2), (87, 52, 2, 2), (90, 52, 2, 2)], HOT)
+    S.rect(87, 52, 2, 2, WARM); S.rect(90, 52, 2, 2, GREEN)
+    S.rect(94, SY, 34, 6, "#080c22"); S.rect(94, SY, 34, 1, CYAN)
+    S.text("AGENT.PY", 96, 51, TEXT, font=3)
+    S.rect(SX, 56, 4, 22, "#0d1236")                       # activity bar
+    S.rect(SX, 57, 1, 3, CYAN)
+    S.path_rects([(83, 57, 2, 2), (83, 61, 2, 2), (83, 65, 2, 2)], DIMMER); S.rect(83, 57, 2, 2, DIM)
+    S.rect(86, 56, 12, 22, "#0a0f2c")                      # explorer
+    files = [(0, WARM, 5), (1, CYAN, 6), (1, CYAN, 4), (0, WARM, 4), (1, PINK, 5), (1, GREEN, 4), (1, CYAN, 3)]
     for i, (ind, col, ln) in enumerate(files):
-        yy = 49 + i * 3
-        S.rect(89 + ind * 2, yy, 2, 2, col)
-        S.rect(92 + ind * 2, yy, ln, 1, DIM if i != 1 else TEXT, opacity=0.9)
-    # editor
-    S.rect(104, 48, 31, 24, "#080c22")
-    S.rect(104, 48, 5, 24, "#0a0f2c")
-    code = [
-        (0, [(5, PURPLE), (7, CYAN), (4, TEXT)]),
-        (0, [(4, PURPLE), (6, CYAN), (3, PURPLE), (4, CYAN)]),
-        (0, [(3, PURPLE), (8, CYAN), (3, DIM), (2, TEXT)]),
-        (2, [(5, GREEN, ), (9, "#2c7a62")]),
-        (2, [(6, CYAN), (2, TEXT), (7, PINK)]),
-        (2, [(4, PURPLE), (7, CYAN), (3, PINK)]),
-        (4, [(5, CYAN), (2, TEXT), (6, WARM)]),
-        (2, [(6, PURPLE), (5, TEXT)]),
-    ]
+        yy = 57 + i * 3
+        S.rect(88 + ind * 2, yy, 2, 2, col)
+        S.rect(91 + ind * 2, yy, ln, 1, DIM if i != 1 else TEXT, opacity=0.9)
+    S.rect(98, 56, 26, 22, "#080c22")                      # editor
+    code = [(0, [(4, PURPLE), (6, CYAN), (3, TEXT)]), (0, [(3, PURPLE), (5, CYAN), (3, PURPLE)]),
+            (2, [(4, GREEN), (7, "#2c7a62")]), (2, [(5, CYAN), (2, TEXT), (5, PINK)]),
+            (2, [(3, PURPLE), (6, CYAN), (2, PINK)]), (4, [(4, CYAN), (2, TEXT), (4, WARM)]),
+            (2, [(5, PURPLE), (4, TEXT)])]
     for i, (ind, toks) in enumerate(code):
-        yy = 49 + i * 3
-        S.rect(105, yy, 2, 1, DIMMER)
-        cx = 110 + ind
+        yy = 57 + i * 3
+        S.rect(99, yy, 1, 1, DIMMER)
+        cx = 101 + ind
         for (ln, col) in toks:
             S.rect(cx, yy, ln, 2, col, opacity=0.95)
             cx += ln + 1
-    S.rect(110 + 6 + 3, 49 + 7 * 3, 1, 2, TEXT, extra=' class="blink"')
-    # agent flow panel
-    S.rect(135, 48, 23, 24, "#0b1236")
-    S.rect(135, 48, 1, 24, "#1a2466")
-    flow = [("USER", BLUE), ("LLM", PURPLE), ("RAG", CYAN)]
-    for i, (lab, col) in enumerate(flow):
-        yy = 49 + i * 8
-        S.rect(137, yy, 19, 7, col)
-        S.text(lab, 137 + (19 - text_width(lab, 3)) // 2, yy + 1, "#070b22", font=3)
-        if i < 2:
-            S.rect(146, yy + 7, 1, 1, PINK)
-    S.rect(145, 56, 3, 2, "#ffffff", extra=' class="pk"')
-    # terminal
-    S.rect(87, 72, 71, 16, "#06091c")
-    S.rect(87, 72, 71, 1, "#1a2466")
-    S.text("TERMINAL", 89, 74, DIMMER, font=3)
-    S.text("> PYTHON AGENT.PY", 89, 80, GREEN, font=3)
-    S.text("RAG OK  ACC 0.94", 89, 86 - 0, CYAN, font=3)
-    S.rect(153, 86, 2, 5 - 0, TEXT, extra=' class="blink"')
-    # glare
-    S.path_rects([(140, 42, 14, 1), (136, 43, 14, 1)], "#ffffff", opacity=0.05)
+    S.rect(109, 57 + 6 * 3, 1, 2, TEXT, extra=' class="blink"')
+    S.rect(124, 56, 18, 22, "#0b1236"); S.rect(124, 56, 1, 22, "#1a2466")   # agent flow
+    for i, (lab, col) in enumerate([("USER", BLUE), ("LLM", PURPLE), ("RAG", CYAN)]):
+        yy = 56 + i * 7
+        S.rect(125, yy, 17, 7, col)
+        S.text(lab, 125 + (17 - text_width(lab, 3)) // 2, yy + 1, "#070b22", font=3)
+    S.rect(132, 57, 3, 2, "#ffffff", extra=' class="pk"')
+    S.rect(SX, 78, 60, 8, "#06091c"); S.rect(SX, 78, 60, 1, "#1a2466")        # terminal
+    S.text("> RAG OK 0.94", 84, 80, GREEN, font=3)
+    S.rect(137, 80, 2, 5, TEXT, extra=' class="blink"')
+    S.path_rects([(130, 50, 8, 1), (127, 51, 8, 1)], "#ffffff", opacity=0.05)
 
     # ── desk ───────────────────────────────────────────────────────────
     S.rect(0, 100, W, 26, "url(#desk)")
@@ -316,100 +302,49 @@ def hero(cover_path):
     S.rect(0, 128, W, 4, "url(#neon)", opacity=0.55, extra=' filter="url(#glow)"')
     S.rect(0, 131, W, 9, "url(#under)")
     S.rect(10, 131, 6, 9, "#0b0f2e"); S.rect(224, 131, 6, 9, "#0b0f2e")
-    # PC tower under the desk
-    S.panel(180, 132, 28, 8, "#0d1236", border="#2a3a8f")
+    S.panel(180, 132, 28, 8, "#0d1236", border="#2a3a8f")      # PC tower
     S.rect(183, 135, 22, 1, CYAN, extra=' class="pulse"')
     S.rect(183, 134, 22, 3, CYAN, opacity=0.35, extra=' filter="url(#glow1)"')
     S.path_rects([(184, 138, 4, 1), (190, 138, 4, 1)], PURPLE)
 
-    # ── desk items ─────────────────────────────────────────────────────
-    # keyboard (shorter, so the person and the lap cat fit beside it)
-    S.rect(66, 114, 56, 9, PINK, opacity=0.35, extra=' filter="url(#glow)"')
-    S.rect(94, 114, 28, 9, CYAN, opacity=0.30, extra=' filter="url(#glow)"')
-    S.panel(65, 107, 58, 13, "#0c1030", border="#2a3070")
-    for i in range(17):
-        x = 68 + i * 3
-        S.open_g(f'class="k" style="animation-delay:-{i * 0.23:.2f}s"')
-        S.path_rects([(x, 109, 2, 1), (x, 111, 2, 1), (x, 113, 2, 1), (x, 115, 2, 1)], None)
+    # ── desk items (scaled to a real person: keyboard ~ 2.6 heads wide) ─
+    S.rect(86, 112, 40, 8, PINK, opacity=0.35, extra=' filter="url(#glow)"')
+    S.rect(104, 112, 22, 8, CYAN, opacity=0.30, extra=' filter="url(#glow)"')
+    S.panel(84, 106, 43, 11, "#0c1030", border="#2a3070")
+    for i in range(12):
+        x = 87 + i * 3
+        S.open_g(f'class="k" style="animation-delay:-{i * 0.27:.2f}s"')
+        S.path_rects([(x, 108, 2, 1), (x, 110, 2, 1), (x, 112, 2, 1)], None)
         S.close_g()
     S.open_g('class="k" style="animation-delay:-3s"')
-    S.path_rects([(68, 117, 2, 1), (71, 117, 2, 1), (74, 117, 2, 1), (78, 117, 22, 1), (102, 117, 2, 1), (105, 117, 2, 1), (108, 117, 2, 1), (111, 117, 2, 1), (114, 117, 2, 1)], None)
+    S.path_rects([(87, 114, 2, 1), (90, 114, 2, 1), (93, 114, 2, 1), (97, 114, 14, 1), (113, 114, 2, 1), (116, 114, 2, 1), (119, 114, 2, 1), (122, 114, 2, 1)], None)
     S.close_g()
-    # mouse pad (the mouse itself is drawn with the person's hand)
-    S.panel(154, 106, 27, 15, "#090d27", border="#1f5f86")
-    # glass of water + headphone stand
-    S.rect(16, 107, 11, 10, CYAN, opacity=0.18, extra=' filter="url(#glow1)"')
-    S.sprite(GLASS, GLASS_P, 18, 107)
-    S.rect(16, 116, 11, 1, "#05071a", opacity=0.6)
-    S.sprite(PHONES, PHONES_P, 38, 106)
-    S.rect(36, 117, 17, 1, "#05071a", opacity=0.55)
-    # desk plant
-    S.sprite(BIGPLANT, PLANT_P, 205, 101)
+    S.panel(133, 103, 20, 15, "#090d27", border="#1f5f86")      # mouse pad
+    S.rect(139.5, 113, 8, 6, PINK, opacity=0.5, extra=' filter="url(#glow)"')
+    put(mouse(), MOUSE_P, 140, 106)
+    S.rect(10, 107, 11, 10, CYAN, opacity=0.18, extra=' filter="url(#glow1)"')
+    S.sprite(GLASS, GLASS_P, 12, 107)
+    S.rect(10, 116, 11, 1, "#05071a", opacity=0.6)
+    S.sprite(PHONES, PHONES_P, 24, 106)
+    S.rect(22, 117, 17, 1, "#05071a", opacity=0.55)
+    S.sprite(BIGPLANT, PLANT_P, 224, 101)
 
-    # ── seated developer (back view) + two cats ────────────────────────
-    SKIN, SLEEVE, SLEEVE_D = "#eaa98a", "#7a63e8", "#5f4bc8"
-    # legs: thigh pokes out to the left, shin, sneaker
-    S.rect(121, 120, 19, 6, "#1d2460"); S.rect(121, 120, 19, 1, "#3a4a9a")
-    S.rect(121, 125, 6, 9, "#161c52"); S.rect(121, 125, 1, 9, "#3a4a9a", opacity=0.7)
-    S.rect(117, 134, 11, 3, "#e4e9ff"); S.rect(117, 137, 11, 1, PINK)
-    # shadow of the lap cat on the thigh + the cat (floating a little)
-    S.rect(125, 120, 12, 1, "#05071a", opacity=0.5, extra=' class="sh1"')
+    # ── dark grey cat, now sitting on the desk (floating a little) ─────
+    S.rect(160, 119, 16, 1, "#05071a", opacity=0.5, extra=' class="sh1"')
     S.open_g('class="fl1"')
-    S.sprite(CAT_DARK_TAIL, CAT_DARK_P, 121, 115, cls="tl")
-    S.sprite(CAT_DARK, CAT_DARK_P, 123, 109)
+    put(cat_dark_tail(), CAT_DARK_P, 156, 107, cls="tl")
+    put(cat_dark(), CAT_DARK_P, 160, 103)
     for (ex, ey, ew, eh) in CAT_DARK_EYES:
-        S.rect(123 + ex, 109 + ey, ew, eh, "#ffd447", extra=' class="bk"')
-    S.close_g()
-    # gaming chair: pole, wheels, back
-    S.rect(146, 129, 2, 6, "#2a3270")
-    S.rect(139, 135, 16, 2, "#3a4590")
-    S.path_rects([(138, 137, 3, 2), (146, 137, 3, 2), (153, 137, 3, 2)], "#10143a")
-    S.panel(137, 112, 20, 17, "#1a1f4f", border="#6a4be0", notch=2)
-    S.rect(140, 116, 14, 1, PINK); S.rect(140, 118, 14, 1, CYAN, opacity=0.7)
-    S.rect(146, 120, 2, 7, "#2a2f7a")
-    # torso (hoodie)
-    S.panel(135, 104, 24, 9, SLEEVE, notch=2)
-    S.rect(135, 110, 24, 3, SLEEVE_D)
-    S.rect(142, 103, 10, 3, "#6a53d8"); S.rect(146, 106, 2, 6, SLEEVE_D)
-    S.rect(136, 105, 2, 5, "#a590ff", opacity=0.8)
-    S.rect(156, 106, 2, 5, PINK, opacity=0.55)
-    # head: looking at the monitor / turned down to the cat
-    S.sprite(HEAD_MON, HEAD_P, 141, 92, cls="hM")
-    S.sprite(HEAD_CAT, HEAD_P, 140, 93, cls="hC")
-    # left arm A: typing (upper arm slopes down to the keys)
-    S.open_g('class="aK"')
-    S.path_rects([(132, 105, 7, 3), (127, 107, 6, 3), (122, 109, 6, 3), (117, 110, 6, 3)], SLEEVE)
-    S.rect(116, 110, 2, 4, "#a590ff")
-    S.open_g('class="ty"')
-    S.rect(110, 111, 7, 4, SKIN); S.rect(107, 113, 4, 2, SKIN); S.rect(110, 114, 7, 1, "#c58266")
-    S.close_g()
-    S.close_g()
-    # left arm B: petting the cat (hand strokes along its back)
-    S.open_g('class="aP"')
-    S.path_rects([(133, 105, 5, 3), (129, 106, 5, 3)], SLEEVE)
-    S.rect(128, 106, 2, 4, "#a590ff")
-    S.open_g('class="pt"')
-    S.rect(124, 108, 5, 4, SKIN); S.rect(124, 111, 5, 1, "#c58266")
-    S.close_g()
-    S.sprite(HEARTS, {"p": PINK}, 127, 102, cls="hrt")
-    S.close_g()
-    S.rect(135, 104, 5, 4, SLEEVE)  # shoulder cap
-    # right arm: shoulder, then forearm + hand + mouse move together
-    S.path_rects([(155, 105, 5, 4), (158, 106, 5, 4)], SLEEVE)
-    S.open_g('class="ms"')
-    S.rect(163, 108, 4, 3, SLEEVE); S.rect(165, 108, 2, 3, "#a590ff")
-    S.rect(167, 109, 6, 9, PINK, opacity=0.55, extra=' filter="url(#glow)"')
-    S.panel(167, 108, 6, 9, "#1d2556", border="#3a4590", notch=1)
-    S.rect(168, 112, 4, 1, "#0a0e28"); S.rect(169, 109, 1, 2, PINK); S.rect(168, 115, 4, 1, PINK)
-    S.rect(166, 109, 7, 4, SKIN); S.rect(166, 112, 7, 1, "#c58266")
+        S.rect(160 + ex * .5, 103 + ey * .5, ew * .5, eh * .5, "#ffd447", extra=' class="bk"')
+        S.rect(160 + (ex + 1) * .5, 103 + ey * .5, .5, eh * .5, "#1a1426", extra=' class="bk"')
     S.close_g()
 
     # light grey cat sleeping on the desk (right side), floating a little
-    S.rect(184, 121, 18, 1, "#05071a", opacity=0.5, extra=' class="sh2"')
+    S.rect(199, 121, 20, 1, "#05071a", opacity=0.5, extra=' class="sh2"')
     S.open_g('class="fl2"')
-    S.sprite(CAT_LIGHT, CAT_LIGHT_P, 183, 108)
+    put(cat_light(), CAT_LIGHT_P, 196, 106)
     S.close_g()
-    for i, (zx, zy, d) in enumerate([(184, 102, 0), (189, 99, -1.2), (194, 96, -2.4)]):
+    for (zx, zy, d) in [(198, 99, 0), (203, 96, -1.2), (208, 93, -2.4)]:
         S.open_g(f'class="zz" style="animation-delay:{d}s"')
         S.text("Z", zx, zy, "#cfe8ff", font=3)
         S.close_g()
