@@ -112,14 +112,6 @@ Currently open to SDE, AI/ML and GenAI roles.
   <a href="https://github.com/navdeepchhillar"><img src="assets/stats-activity.svg" width="100%" alt="Navdeep's GitHub contribution graph"></a>
 </p>
 
-<<<<<<< HEAD
-=======
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/navdeepchhillar/navdeepchhillar/output/github-snake-dark.svg" width="100%" alt="Contribution snake">
-
-
->>>>>>> d5ccf200c62912dcac305eb0ccdb96a1ecec5443
 <br>
 
 <img src="assets/header-exploring.svg" width="100%" alt="Currently exploring">
