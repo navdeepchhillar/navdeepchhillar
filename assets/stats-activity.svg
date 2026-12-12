@@ -393,7 +393,8 @@
 <rect x="888" y="144" width="12" height="12" fill="#6a4be0"/>
 <rect x="888" y="160" width="12" height="12" fill="#121a47"/>
 <rect x="888" y="176" width="12" height="12" fill="#6a4be0"/>
-<rect x="888" y="176" width="12" height="12" fill="#ffffff" opacity="0.9" class="blink"/>
+<rect x="888" y="192" width="12" height="12" fill="#121a47"/>
+<rect x="888" y="192" width="12" height="12" fill="#ffffff" opacity="0.9" class="blink"/>
 <path fill="#3c4885" d="M688 216h4v4h-4zM688 220h4v4h-4zM688 224h4v4h-4zM688 228h4v4h-4zM688 232h12v4h-12zM704 216h12v4h-12zM704 220h4v4h-4zM704 224h8v4h-8zM704 228h4v4h-4zM704 232h12v4h-12zM724 216h8v4h-8zM720 220h4v4h-4zM724 224h4v4h-4zM728 228h4v4h-4zM720 232h8v4h-8zM740 216h8v4h-8zM736 220h4v4h-4zM740 224h4v4h-4zM744 228h4v4h-4zM736 232h8v4h-8z"/>
 <rect x="764" y="220" width="12" height="12" fill="#121a47"/>
 <rect x="780" y="220" width="12" height="12" fill="#2a3a8f"/>
