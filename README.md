@@ -46,8 +46,7 @@ Currently open to SDE, AI/ML and GenAI roles.
 </p>
 <p align="center">
   <a href="https://github.com/navdeepchhillar/Cognitive-Routing-RAG"><img src="assets/project-cognitive-rag.svg" width="49%" alt="Cognitive Routing and RAG: multi-agent LLM system built with LangGraph, FAISS, Sentence Transformers and Groq"></a>
-  <!-- TODO: replace the link below with the exact Vehicle Detection & Counting repository URL once you have it. -->
-  <a href="https://github.com/navdeepchhillar?tab=repositories"><img src="assets/project-vehicle-detection.svg" width="49%" alt="Vehicle Detection and Counting: real-time YOLOv5, OpenCV and SORT"></a>
+  <a href="https://github.com/navdeepchhillar/Vehicle-Detection-and-Classification-Using-Computer-Vision"><img src="assets/project-vehicle-detection.svg" width="49%" alt="Vehicle Detection and Counting: real-time YOLOv5, OpenCV and SORT"></a>
 </p>
 
 <p align="center">
@@ -56,7 +55,7 @@ Currently open to SDE, AI/ML and GenAI roles.
     <a href="https://github.com/navdeepchhillar/Charge-Wise">Chargewise</a> ·
     <a href="https://github.com/navdeepchhillar/AI-Notes-Study">AI Study Assistant</a> ·
     <a href="https://github.com/navdeepchhillar/Cognitive-Routing-RAG">Cognitive Routing & RAG</a> ·
-    <a href="https://github.com/navdeepchhillar?tab=repositories">Vehicle Detection & Counting</a>
+    <a href="https://github.com/navdeepchhillar/Vehicle-Detection-and-Classification-Using-Computer-Vision">Vehicle Detection & Counting</a>
   </sub>
 </p>
 
