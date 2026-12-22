@@ -23,7 +23,7 @@
 
 <img align="right" src="assets/player-card.svg" width="40%" alt="Player card: Navdeep, AI/ML engineer, B.Tech CSE (AI & ML) at MAIT Delhi, graduating 2027, CGPA 8.04, ML intern at Maruti Suzuki">
 
-I'm a **B.Tech CSE (AI & ML)** student at **Maharaja Agrasen Institute of Technology (MAIT), Delhi**, graduating in **2027** with a **CGPA of 8.04**. Last summer I worked as a **Machine Learning Intern at Maruti Suzuki India Limited**, on an agentic AI support bot for employee queries.
+I'm a **B.Tech CSE (AI & ML)** student at **Maharaja Agrasen Institute of Technology (MAIT), Delhi**, graduating in **2027** with a **CGPA of 8.04**. I'm an **Ex-Machine Learning Intern at Maruti Suzuki India Limited**, where I worked on an agentic AI support bot for employee queries.
 
 I like turning ideas into working products, and I'm happiest when a small experiment turns into something people can actually use. These days that means:
 
