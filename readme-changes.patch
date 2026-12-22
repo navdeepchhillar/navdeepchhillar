@@ -1,0 +1,87 @@
+From 68e2d5ff8820cdf515790bf17d5b7f6646324602 Mon Sep 17 00:00:00 2001
+From: navdeepchhillar <navdeepchhillar12@gmail.com>
+Date: Tue, 22 Dec 2026 10:23:07 +0000
+Subject: [PATCH 1/3] docs: remove footer banner
+
+---
+ README.md | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/README.md b/README.md
+index b21433a..6f48ce8 100644
+--- a/README.md
++++ b/README.md
+@@ -124,8 +124,6 @@ Currently open to SDE, AI/ML and GenAI roles.
+ 
+ <div align="center">
+ 
+-<img src="assets/footer.svg" width="100%" alt="Thanks for visiting my little corner of the internet.">
+-
+ <img src="https://komarev.com/ghpvc/?username=navdeepchhillar&label=VISITORS&color=9d5cff&labelColor=0a0f2e&style=flat-square" alt="Profile views">
+ 
+ </div>
+-- 
+2.43.0
+
+
+From c5b7c704437d8e1db15eae7f2a4842557702d411 Mon Sep 17 00:00:00 2001
+From: navdeepchhillar <navdeepchhillar12@gmail.com>
+Date: Tue, 22 Dec 2026 10:23:07 +0000
+Subject: [PATCH 2/3] docs: link Vehicle Detection project repository
+
+---
+ README.md | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/README.md b/README.md
+index 6f48ce8..a8e0dd6 100644
+--- a/README.md
++++ b/README.md
+@@ -46,8 +46,7 @@ Currently open to SDE, AI/ML and GenAI roles.
+ </p>
+ <p align="center">
+   <a href="https://github.com/navdeepchhillar/Cognitive-Routing-RAG"><img src="assets/project-cognitive-rag.svg" width="49%" alt="Cognitive Routing and RAG: multi-agent LLM system built with LangGraph, FAISS, Sentence Transformers and Groq"></a>
+-  <!-- TODO: replace the link below with the exact Vehicle Detection & Counting repository URL once you have it. -->
+-  <a href="https://github.com/navdeepchhillar?tab=repositories"><img src="assets/project-vehicle-detection.svg" width="49%" alt="Vehicle Detection and Counting: real-time YOLOv5, OpenCV and SORT"></a>
++  <a href="https://github.com/navdeepchhillar/Vehicle-Detection-and-Classification-Using-Computer-Vision"><img src="assets/project-vehicle-detection.svg" width="49%" alt="Vehicle Detection and Counting: real-time YOLOv5, OpenCV and SORT"></a>
+ </p>
+ 
+ <p align="center">
+@@ -56,7 +55,7 @@ Currently open to SDE, AI/ML and GenAI roles.
+     <a href="https://github.com/navdeepchhillar/Charge-Wise">Chargewise</a> ·
+     <a href="https://github.com/navdeepchhillar/AI-Notes-Study">AI Study Assistant</a> ·
+     <a href="https://github.com/navdeepchhillar/Cognitive-Routing-RAG">Cognitive Routing & RAG</a> ·
+-    <a href="https://github.com/navdeepchhillar?tab=repositories">Vehicle Detection & Counting</a>
++    <a href="https://github.com/navdeepchhillar/Vehicle-Detection-and-Classification-Using-Computer-Vision">Vehicle Detection & Counting</a>
+   </sub>
+ </p>
+ 
+-- 
+2.43.0
+
+
+From 551a810817835336236c83d58fd559c3e594c366 Mon Sep 17 00:00:00 2001
+From: navdeepchhillar <navdeepchhillar12@gmail.com>
+Date: Tue, 22 Dec 2026 10:23:07 +0000
+Subject: [PATCH 3/3] docs: describe Maruti Suzuki role as ex-intern
+
+---
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/README.md b/README.md
+index a8e0dd6..355d532 100644
+--- a/README.md
++++ b/README.md
+@@ -23,7 +23,7 @@
+ 
+ <img align="right" src="assets/player-card.svg" width="40%" alt="Player card: Navdeep, AI/ML engineer, B.Tech CSE (AI & ML) at MAIT Delhi, graduating 2027, CGPA 8.04, ML intern at Maruti Suzuki">
+ 
+-I'm a **B.Tech CSE (AI & ML)** student at **Maharaja Agrasen Institute of Technology (MAIT), Delhi**, graduating in **2027** with a **CGPA of 8.04**. Last summer I worked as a **Machine Learning Intern at Maruti Suzuki India Limited**, on an agentic AI support bot for employee queries.
++I'm a **B.Tech CSE (AI & ML)** student at **Maharaja Agrasen Institute of Technology (MAIT), Delhi**, graduating in **2027** with a **CGPA of 8.04**. I'm an **Ex-Machine Learning Intern at Maruti Suzuki India Limited**, where I worked on an agentic AI support bot for employee queries.
+ 
+ I like turning ideas into working products, and I'm happiest when a small experiment turns into something people can actually use. These days that means:
+ 
+-- 
+2.43.0
+
