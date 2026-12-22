@@ -124,8 +124,6 @@ Currently open to SDE, AI/ML and GenAI roles.
 
 <div align="center">
 
-<img src="assets/footer.svg" width="100%" alt="Thanks for visiting my little corner of the internet.">
-
 <img src="https://komarev.com/ghpvc/?username=navdeepchhillar&label=VISITORS&color=9d5cff&labelColor=0a0f2e&style=flat-square" alt="Profile views">
 
 </div>
